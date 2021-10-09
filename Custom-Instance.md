@@ -13,8 +13,8 @@ Returns a custom instance with the given, properties, events, and table. The "Na
 
 #### Properties Table Layout
 ```lua
-{
-  {
+local properties = {
+  PropertyName = {
     ReadOnly = false,
     Value = 2,
     Filter = function(newvalue)
@@ -24,9 +24,64 @@ Returns a custom instance with the given, properties, events, and table. The "Na
     }
 }
 ```
-
+#### Events Table Layout
 ```lua
-local new = _G.BaseInstance.new("deez",{},{},{})
-Value
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ceat-ceat/roblox-script-utils/main/fakebindable.lua"))()
+local event = _G.FakeBindable.new()
+local events = {
+  EventName = event.Event
+}
 ```
-wip
+#### Functions Table Layout
+```lua
+local functions = {
+  FunctionName = function(self,...)
+    print(...)
+  end
+}
+```
+
+#### Sample Code
+```lua
+local baseinstance = loadstring(game:HttpGet("https://raw.githubusercontent.com/ceat-ceat/roblox-script-utils/main/fakebindable.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ceat-ceat/roblox-script-utils/main/fakebindable.lua"))()
+
+-- instance setup
+
+local ValueChanged = _G.FakeBindable.new()
+local new = baseinstance.new("deez",{
+  Value = {
+    Value = "default",
+    Filter = function(newvalue)
+      return tostring(newvalue)
+    end
+  },
+  Value2 = {
+    ReadOnly = true,
+    Value = 10
+  }
+},{
+  ValueChanged = ValueChanged.Event
+},{
+  DoSomething = function(self)
+    return self.Value
+  end
+})
+new.Changed:Connect(function(prop,val)
+  if prop == "Value" then
+    ValueChanged:Fire(val)
+  end
+end)
+
+-- instance usage
+
+new.ValueChanged:Connect(function(newvalue)
+  print(newvalue)
+end)
+new:DoSomething()
+print(new.Value,new.Value2)
+new.Value = 2
+print(new.Value)
+new.Value2 = "aaaa" -- errors
+```
+Events in the event table can be any event! It doesn't have to be a fake one
