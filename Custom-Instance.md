@@ -18,7 +18,7 @@ local properties = {
     ReadOnly = false,
     Value = 2,
     Filter = function(newvalue)
-      assert(tostring(newvalue))
+        assert(tostring(newvalue))
         return newvalue
       end
     }
